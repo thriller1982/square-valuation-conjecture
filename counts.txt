@@ -1,0 +1,7 @@
+N=2 signed=1 unsigned=1 records=0 seconds=0.003
+N=4 signed=-1 unsigned=1 records=2 seconds=0.002
+N=6 signed=6 unsigned=6 records=5 seconds=0.020
+N=8 signed=4320 unsigned=6240 records=15 seconds=0.007
+N=10 signed=-27578880 unsigned=1225566720 records=142 seconds=0.009
+N=12 signed=-328527514828800 unsigned=252282619805368320 records=18649 seconds=0.952
+N=14 signed=-95945720530099765248000 unsigned=98758655816833727741338583040 records=50321834 seconds=1130.527

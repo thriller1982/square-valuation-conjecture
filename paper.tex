@@ -1,0 +1,294 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{164963}
+\usepackage[colorlinks,allcolors=ink,pdfauthor={Qingyong Liu},pdftitle={A 2-Adic Valuation Conjecture for Signed One-Factorizations of Complete Graphs}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Signed one-factorizations of complete graphs}
+\fancyhead[R]{\small Qingyong Liu}
+\fancyfoot[C]{\thepage}
+\newtheorem{conjecture}{Conjecture}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newcommand{\pf}{\operatorname{Pf}}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\val}{\nu_2}
+\setlength{\parskip}{3pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} A 2-Adic Valuation Conjecture for Signed\\[4pt] One-Factorizations of Complete Graphs\par}
+\medskip
+{\large Qingyong Liu}\quad
+\href{https://orcid.org/0009-0005-9968-512X}{\small ORCID 0009-0005-9968-512X}\\[4pt]
+{\small 30 December 2026 \quad $\cdot$ \quad Preprint v1.0.0}
+\end{center}
+\begin{abstract}
+Let $S_{2n}$ be the sum of the crossing signs of the unordered one-factorizations
+of the labelled complete graph $K_{2n}$. We conjecture that the exponent of
+two in $(2n-1)!\,S_{2n}$ equals $(n-1)^2$. This would imply the List
+Edge-Coloring Conjecture for complete graphs of even order. We report the
+exact computation $S_{14}=-95\,945\,720\,530\,099\,765\,248\,000$,
+giving valuation $36$ after ordering the factors. The formula agrees
+with all seven even orders from $2$ to $14$. We describe the sign correction
+used in the computation and provide reproducible code and data.
+\end{abstract}
+\section{Introduction}
+An edge coloring is proper if incident edges have different colors. The list
+chromatic index $\chi'_\ell(G)$ is the least $k$ for which every assignment
+of a list of $k$ colors to each edge admits a proper coloring from the lists.
+For $K_{2n}$, the $2n-1$ edges at a vertex give a lower bound of $2n-1$.
+The List Edge-Coloring Conjecture predicts equality.
+
+One route to equality counts proper colorings from a common palette with
+signs. Nonvanishing then suffices for arbitrary lists of the same size
+\cite{schauz,jafari}. Jafari uses congruences at odd primes to obtain
+nonvanishing for orders $p-1$ and $2p$ and to recover the family $p+1$
+\cite{jafari}. Here we ask how much cancellation occurs at the prime two.
+The answer suggested by small orders is especially simple when the factors
+are ordered.
+
+\section{The square valuation conjecture}
+Place the vertices $1,\ldots,2n$ on a circle in that order. For a perfect
+matching $M$, let $\eps(M)=(-1)^{c(M)}$, where $c(M)$ counts pairs of
+chords with alternating endpoints. A one-factorization $F$ partitions all
+edges into perfect matchings. Put
+\[
+ \eps(F)=\prod_{M\in F}\eps(M),\qquad S_{2n}=\sum_F\eps(F),
+ \qquad T_{2n}=(2n-1)!\,S_{2n}.
+\]
+We sum over unordered factorizations on a fixed labelled vertex set.
+The factorial counts all orders of the distinct factors. Write $\val(a)$
+for the exponent of two in a nonzero integer $a$, with $\val(0)=+\infty$.
+\begin{conjecture}[Square Valuation Conjecture]\label{conj}
+For every integer $n\ge1$,
+\[
+  \boxed{\displaystyle \val(T_{2n})=(n-1)^2.}
+\]
+\end{conjecture}
+\newpage
+\subsection*{Equivalent formulations}
+The assertion fixes the first nonzero binary digit of the signed count.
+Writing $b=(n-1)^2$, we may equivalently ask for
+\begin{equation}\label{eq:cong}
+ T_{2n}\equiv 2^b\pmod {2^{b+1}}.
+\end{equation}
+In particular a proof of divisibility by $2^b$ alone would leave the
+nonvanishing question open. If $s_2(k)$ counts the ones in the binary
+expansion of $k$, then
+$\val(k!)=\sum_{j\ge1}\lfloor k/2^j\rfloor=k-s_2(k)$.
+Thus the prediction for the unordered count is
+\begin{equation}\label{eq:unord}
+ \val(S_{2n})=(n-1)^2-(2n-1)+s_2(2n-1).
+\end{equation}
+
+There is also a polynomial formulation. Let $X$ be skew-symmetric with
+independent variables $x_{ij}$ above the diagonal. Its Pfaffian is the sum
+of $\eps(M)\prod_{ij\in M}x_{ij}$ over perfect matchings, writing $i<j$
+in each edge. As in \cite[Eq.\ (2.1)]{jafari},
+\[
+ T_{2n}=\left[\prod_{i<j}x_{ij}\right]\pf(X)^{2n-1}.
+\]
+Indeed the squarefree monomial selects exactly the ordered tuples of
+matchings that use every edge once.
+
+\section{Consequence for list edge coloring}
+We give the coefficient argument for clarity, following the signed-count
+criterion of \cite{schauz,jafari}. This implication is known. The additional
+assertion in Conjecture~\ref{conj} is the exact valuation.
+
+\begin{proposition}\label{prop}
+If Conjecture~\ref{conj} holds at $n$, then
+$\chi'_\ell(K_{2n})=2n-1$.
+\end{proposition}
+\begin{proof}
+Put $d=2n-1$, let $E=E(K_{2n})$, and order the edges at each vertex $v$
+by increasing other endpoint as $e_{v,1},\ldots,e_{v,d}$. Consider
+\[
+ P(x)=\prod_v\prod_{1\le i<j\le d}(x_{e_{v,j}}-x_{e_{v,i}}).
+\]
+Its degree is $2n\binom d2=|E|(d-1)$. For any sets $L_e$ of $d$ distinct
+rational numbers, coefficient extraction gives
+\begin{equation}\label{eq:grid}
+ \left[\prod_{e\in E}x_e^{d-1}\right]P
+ =\sum_{a\in\prod_e L_e}
+ \frac{P(a)}{\displaystyle\prod_{e\in E}\prod_{t\in L_e\setminus\{a_e\}}(a_e-t)}.
+\end{equation}
+To see this, apply both sides to each monomial. In a single variable,
+Lagrange interpolation shows that the weighted sum is zero for exponents
+below $d-1$ and one at $d-1$. Every monomial of the allowed total degree
+other than the target has at least one exponent below $d-1$.
+
+\newpage
+First use $L_e=\{1,\ldots,d\}$ for all edges. Only proper colorings
+contribute. Each such coloring gives an ordered factorization
+$(M_1,\ldots,M_d)$, with $M_i$ the edges of color $i$. At each vertex the
+incident colors in local edge order form a permutation $\sigma_v$.
+The numerator has absolute value $\Delta^{2n}$, where
+$\Delta=\prod_{i<j\le d}(j-i)$ with $1\le i$. Each color occurs on $n$
+edges, so the denominator is the same for all these colorings and has
+absolute value
+\[
+ \left|\prod_{i=1}^d\prod_{j\ne i}(i-j)\right|^n=\Delta^{2n},
+\]
+where $1\le j\le d$. The numerator has sign $\prod_v\sg(\sigma_v)$.
+
+We compare this sign with $\prod_i\eps(M_i)$. Start with the incidences
+$(v,e)$ in vertex order and local edge order. Sort each vertex block by
+color, then transpose the resulting rectangular array into color blocks
+in vertex order. The sign of the first operation is $\prod_v\sg(\sigma_v)$,
+and the transpose has fixed sign. Within each color block, group the two
+endpoints of each edge together in increasing endpoint order and sort
+these pairs by their smaller endpoints. The sign of this step in block $i$
+is $\eps(M_i)$, since two crossing pairs contribute one inversion and
+nested pairs contribute two. Finally sort all edge pairs into a fixed
+global order. Moving whole pairs has even sign. Both the initial and the
+final incidence orders are fixed, so
+\[
+ \prod_v\sg(\sigma_v)=\eta\prod_{i=1}^d\eps(M_i)
+\]
+with $\eta\in\{1,-1\}$ independent of the coloring. It follows that the
+coefficient in \eqref{eq:grid} is $\pm T_{2n}$.
+
+Conjecture~\ref{conj} makes this coefficient nonzero. Now encode the union
+of any given lists by distinct rational numbers. Formula~\eqref{eq:grid}
+gives an assignment for which $P(a)\ne0$, precisely a proper list edge
+coloring. The degree lower bound proves equality.
+\end{proof}
+
+\section{Exact computation}\label{sec:compute}
+For any regular simple graph $G$ on the ordered vertex set, let $U(G)$
+count its unordered one-factorizations and $S(G)$ sum their signs.
+For the empty edge set both values are one. For any fixed edge $e$,
+\begin{equation}\label{eq:rec}
+ (U(G),S(G))=\sum_{M\ni e}
+ \bigl(U(G-M),\,\eps(M) S(G-M)\bigr),
+\end{equation}
+where $M$ ranges over perfect matchings of $G$. Each factorization contains
+exactly one factor covering $e$, and adjoining that factor reverses its
+removal. This proves the recurrence, including the case of an empty sum.
+The unsigned recursion and the signed matching method have precedents in
+\cite{ko,schauz}.
+
+\newpage
+\subsection*{Sign correction for the cache}
+A labelled residual graph can be replaced by an isomorphic one if we
+account for the vertex order. We use the relabeling law
+of \cite[Lemma 2.1]{jafari} in the following form.
+
+\begin{lemma}
+Let $\pi$ map an ordered $k$-regular graph $G$ isomorphically onto $H$.
+Write $\inv(\pi)$ for its number of inversions and $\inv_E(\pi)$ for the
+number of those inversions whose endpoints form an edge of $G$. Then
+\[
+ U(H)=U(G),\qquad
+ S(H)=(-1)^{k\inv(\pi)+\inv_E(\pi)} S(G).
+\]
+\end{lemma}
+\begin{proof}
+Relabeling bijects the factorizations. For each matching, applying $\pi$
+to its list of paired endpoints multiplies the permutation sign by
+$(-1)^{\inv(\pi)}$. Restoring increasing order within each pair contributes
+a minus sign for each reversed edge. Sorting the pairs contributes no sign.
+Multiplying over the $k$ factors counts every edge reversal once.
+\end{proof}
+
+For a complete graph of even order the exponent is even. This simplification
+need not hold after deleting a matching. The program uses vertex labels
+derived from common-neighbor counts to filter cache candidates. A hit
+requires a full bijection preserving adjacency. As the bijection is built,
+the code accumulates the parity in the lemma from the images of previously
+mapped vertices. Hash collisions alone cannot identify two graphs.
+
+\subsection*{Implementation}
+The program fixes the edge from the largest vertex to its largest neighbor.
+After fixing this edge it repeatedly pairs the largest unpaired vertex
+with an available neighbor. Each pair contributes a minus sign for each
+still unpaired vertex strictly between its endpoints. A subsequent pair
+has either zero, one or two endpoints in this interval, so only a crossing
+changes the sign. At degree one the remaining matching is unique and
+crossings are counted directly.
+
+The C\# implementation stores adjacency rows as bit masks and adds counts
+using checked signed 128-bit arithmetic. At order 14 it distributes matching
+branches at degree 11 across workers. Concurrent workers can store the same
+subproblem more than once. Each branch of \eqref{eq:rec} still contributes
+exactly once. The recorded run took 1,131 seconds to process order 14
+and stored 50,321,834 records, including any duplicates. Neither timing
+nor record count is an invariant of the computation.
+
+The archive includes the program, the seven result rows and a Python
+checker. For orders up to eight the checker explicitly enumerates exact
+covers by perfect matchings without identifying isomorphic graphs.
+For higher orders, reproducing the count requires running the counting
+program. The checker alone verifies arithmetic and consistency with
+reference values.
+
+\newpage
+\section{Computational evidence}
+Table~\ref{tab} gives the computed counts. Uyar reports computations
+through order 12, including the same $S_{10}$ and $S_{12}$
+\cite[Sec.~5]{uyar}. We include these orders for comparison.
+\begin{table}[h]
+\centering
+\caption{Signed counts and exponents of two. The last column is the prediction.}
+\label{tab}
+\begin{tabular}{rrrrr}
+\toprule
+$2n$ & $S_{2n}$ & $\val(S_{2n})$ & $\val(T_{2n})$ & $(n-1)^2$\\
+\midrule
+2 & $1$ & 0 & 0 & 0\\
+4 & $-1$ & 0 & 1 & 1\\
+6 & $6$ & 1 & 4 & 4\\
+8 & $4\,320$ & 5 & 9 & 9\\
+10 & $-27\,578\,880$ & 9 & 16 & 16\\
+12 & $-328\,527\,514\,828\,800$ & 17 & 25 & 25\\
+14 & $-95\,945\,720\,530\,099\,765\,248\,000$ & 26 & 36 & 36\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two implementations of the signed recurrence gave the same $S_{14}$.
+The archived implementation also reproduced the unsigned total of
+Kaski and \"Osterg{\aa}rd \cite{ko}. The counts by sign, obtained as
+$(U\pm S)/2$, are
+\[
+\begin{aligned}
+ U_+ &= 49\,379\,279\,935\,556\,598\,820\,786\,667\,520,\\
+ U_- &= 49\,379\,375\,881\,277\,128\,920\,551\,915\,520,\\
+ U(K_{14}) &= 98\,758\,655\,816\,833\,727\,741\,338\,583\,040.
+\end{aligned}
+\]
+The difference satisfies $S_{14}\equiv-7\pmod{49}$ and
+$S_{14}\equiv 1\pmod{13}$, in agreement with \cite[Cor.~5.4]{jafari}
+at $p=7$ and $p=13$. Also $11!!=10\,395$ divides $S_{14}$ as predicted
+by \cite[Prop.~6.1]{jafari}. Finally,
+\[
+ S_{14}=-2^{26}\cdot 1\,429\,702\,647\,478\,875,\qquad
+ \val(13!)=10.
+\]
+Thus the valuation at order 14 is $26+10=36$. A single order violating
+\eqref{eq:cong} would refute the conjecture even if the corresponding
+graph were list edge colorable. The general valuation remains open.
+
+\small
+\noindent\textbf{Research materials.}
+\href{https://github.com/thriller1982/square-valuation-conjecture/releases/tag/v1.0.0}{Code and data, version 1.0.0}.
+AI assistance was used for exploration, programming, checking and drafting.
+
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{jafari} A. Jafari, \emph{The List Edge-Coloring Conjecture for Two New Infinite Families of Complete Graphs}, \href{https://arxiv.org/abs/2608.22895}{arXiv:2608.22895} (2026).
+\bibitem{ko} P. Kaski and P. R. J. \"Osterg{\aa}rd, \emph{There are
+$1,132,835,421,602,062,347$ nonisomorphic one-factorizations of $K_{14}$},
+\href{https://arxiv.org/abs/0801.0202}{arXiv:0801.0202} (2008).
+\bibitem{schauz} U. Schauz, \emph{Computing the list chromatic index of graphs},
+\href{https://doi.org/10.1016/j.jda.2018.11.014}{J. Discrete Algorithms
+52--53 (2018), 182--191}.
+\bibitem{uyar} A. Uyar, \href{https://aliuyar.dev/math/graph-conjectures-lean-partial-results/}{\emph{Eight Classical Graph Conjectures in Lean 4: Kernel-Checked Partial Results, Certificates and Reductions}} (2026), Section 5.
+\end{thebibliography}
+\end{document}
