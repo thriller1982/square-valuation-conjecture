@@ -1,8 +1,8 @@
 # A 2-Adic Valuation Conjecture for Signed One-Factorizations of Complete Graphs
 
-**[Qingyong Liu](https://orcid.org/0009-0005-9968-512X)** · Preprint v1.0.0 · 30 December 2026
+**[Qingyong Liu](https://orcid.org/0009-0005-9968-512X)** · Preprint v1.1.0 · 31 December 2026
 
-[Read the paper](paper.pdf) · [LaTeX source](paper.tex) · [Release](https://github.com/thriller1982/square-valuation-conjecture/releases/tag/v1.0.0)
+[Read the paper](paper.pdf) · [LaTeX source](paper.tex) · [Release](https://github.com/thriller1982/square-valuation-conjecture/releases/tag/v1.1.0)
 
 ## Square Valuation Conjecture
 
@@ -18,7 +18,7 @@ Here $\nu_2$ counts factors of two, with $\nu_2(0)=+\infty$. The factorial order
 
 ## Evidence
 
-For orders 2 through 14 in steps of two, the ordered valuations are **0, 1, 4, 9, 16, 25, 36**. [Uyar, Section 5](https://aliuyar.dev/math/graph-conjectures-lean-partial-results/) reports computations through order 12. At order 14 we obtain
+For orders 2 through 16 in steps of two, the ordered valuations are **0, 1, 4, 9, 16, 25, 36, 49**. [Uyar, Section 5](https://aliuyar.dev/math/graph-conjectures-lean-partial-results/) reports computations through order 12. At order 14 we obtain
 
 $$
 S_{14}=-95\,945\,720\,530\,099\,765\,248\,000.
@@ -26,7 +26,27 @@ $$
 
 Its valuation is 26, and the factor $13!$ adds 10. The ordinary total agrees with [Kaski and Östergård](https://arxiv.org/abs/0801.0202). The signed difference satisfies [Jafari's congruences](https://arxiv.org/abs/2608.22895).
 
-## Reproduce the results
+At order 16, Pfaffian pair elimination gives
+
+$$
+S_{16}\equiv 2^{38}\pmod{2^{39}},\qquad \nu_2(15!\,S_{16})=38+11=49.
+$$
+
+This determines the valuation without computing the full decimal count.
+
+## Verify order 16
+
+Download [square-valuation-v1.1.0.zip](https://github.com/thriller1982/square-valuation-conjecture/releases/download/v1.1.0/square-valuation-v1.1.0.zip) and extract it to a short path. The release asset contains the numerical cache and transition maps omitted from Git. With Python 3.11+ and assertions enabled, run from the extracted directory
+
+```sh
+cd k16
+python audit_final_core_references.py
+python verify_k16_exact.py
+```
+
+Both controls should pass. The checker reconstructs all 15 branches, verifies orbit counts and signed weights, and checks the modular sum against the [certificate](k16/K16-FINAL-CERTIFICATE.json). Expect 131,617 combined terms, zero unknowns and normalized residue 32,768 modulo 65,536. This audit uses the stored values of 4,590,728 states. For a fresh numerical evaluation using the supplied maps, see `k16/REPLAY.md` in the ZIP.
+
+## Reproduce full counts through order 14
 
 From the repository root, run `python verify.py counts.txt` with Python 3.8+ and assertions enabled. This checks the [recorded rows](counts.txt) against reference values, directly enumerates through order 8 and produces the [verification table](verified.txt). It does not recompute the larger orders.
 
@@ -41,4 +61,4 @@ python verify.py rerun.txt
 
 ## License
 
-The paper, documentation and data are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The C#, PowerShell and Python code is licensed under [MIT](LICENSE-CODE). AI assistance was used for exploration, programming, checking and drafting.
+The paper, documentation and data are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The project code is licensed under [MIT](LICENSE-CODE). AI assistance was used for exploration, programming, checking and drafting.

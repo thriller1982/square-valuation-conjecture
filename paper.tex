@@ -25,7 +25,7 @@
 \medskip
 {\large Qingyong Liu}\quad
 \href{https://orcid.org/0009-0005-9968-512X}{\small ORCID 0009-0005-9968-512X}\\[4pt]
-{\small 30 December 2026 \quad $\cdot$ \quad Preprint v1.0.0}
+{\small 31 December 2026 \quad $\cdot$ \quad Preprint v1.1.0}
 \end{center}
 \begin{abstract}
 Let $S_{2n}$ be the sum of the crossing signs of the unordered one-factorizations
@@ -33,9 +33,10 @@ of the labelled complete graph $K_{2n}$. We conjecture that the exponent of
 two in $(2n-1)!\,S_{2n}$ equals $(n-1)^2$. This would imply the List
 Edge-Coloring Conjecture for complete graphs of even order. We report the
 exact computation $S_{14}=-95\,945\,720\,530\,099\,765\,248\,000$,
-giving valuation $36$ after ordering the factors. The formula agrees
-with all seven even orders from $2$ to $14$. We describe the sign correction
-used in the computation and provide reproducible code and data.
+giving valuation $36$ after ordering the factors. At order $16$, a
+Pfaffian recurrence gives $S_{16}\equiv 2^{38}\pmod{2^{39}}$, hence
+$\nu_2(15!\,S_{16})=49$. This verifies the formula for $1\le n\le8$.
+We provide code, data and a modular verification procedure.
 \end{abstract}
 \section{Introduction}
 An edge coloring is proper if incident edges have different colors. The list
@@ -230,7 +231,7 @@ reference values.
 
 \newpage
 \section{Computational evidence}
-Table~\ref{tab} gives the computed counts. Uyar reports computations
+Table~\ref{tab} gives full counts through order 14 and a residue at order 16. Uyar reports computations
 through order 12, including the same $S_{10}$ and $S_{12}$
 \cite[Sec.~5]{uyar}. We include these orders for comparison.
 \begin{table}[h]
@@ -248,6 +249,7 @@ $2n$ & $S_{2n}$ & $\val(S_{2n})$ & $\val(T_{2n})$ & $(n-1)^2$\\
 10 & $-27\,578\,880$ & 9 & 16 & 16\\
 12 & $-328\,527\,514\,828\,800$ & 17 & 25 & 25\\
 14 & $-95\,945\,720\,530\,099\,765\,248\,000$ & 26 & 36 & 36\\
+16 & $\equiv 2^{38}\pmod{2^{39}}$ & 38 & 49 & 49\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -271,13 +273,60 @@ by \cite[Prop.~6.1]{jafari}. Finally,
  S_{14}=-2^{26}\cdot 1\,429\,702\,647\,478\,875,\qquad
  \val(13!)=10.
 \]
-Thus the valuation at order 14 is $26+10=36$. A single order violating
-\eqref{eq:cong} would refute the conjecture even if the corresponding
-graph were list edge colorable. The general valuation remains open.
+Thus the valuation at order 14 is $26+10=36$.
+
+\clearpage
+\section{A modular computation at order 16}
+For a symmetric multiplicity matrix $M$ with zero diagonal and row sums
+$r$, put $D_r(M)=(\prod_{i<j}M_{ij}!) [x^M]\pf(X)^r$, using the upper
+triangle of a generic skew matrix $X$. For $K_{16}$ all off-diagonal
+entries are one, so $D_{15}(M)=T_{16}$ by the matching expansion.
+
+Remove the first two vertices. Write $z$ for their mutual multiplicity,
+$\alpha,\beta$ for their rows on the remaining vertices, $B$ for the
+remaining submatrix and $e=r-z$. Let $A$ range over nonnegative integer
+matrices with zero diagonal and margins $\alpha,\beta$. Then
+\[
+D_r(M)=\sum_A(-1)^{e+\sum_{i>j}A_{ij}}
+\frac{z!\prod_i\alpha_i!\beta_i!}{\prod_{i\ne j}A_{ij}!}
+D_r(B+A+A^\top).
+\]
+Indeed, with corresponding variables $u,a,b,Y$, set
+$L=\sum_{i<j}(a_i b_j-a_j b_i)\partial_{y_{ij}}$.
+Expansion gives $\pf(X)=u\pf(Y)-L\pf(Y)$. The perturbation
+$ab^\top-ba^\top$ represents a decomposable two-form, whose exterior
+square vanishes. Thus $L^2\pf(Y)=0$, and Leibniz's rule gives
+$[u^z]\pf(X)^r=(-1)^e L^e(\pf(Y)^r)/e!$. Expanding and multiplying by
+the edge factorials gives the displayed recurrence.
+
+The weight contains $z!\prod_i\alpha_i!$ as a factor by the column
+multinomial formula. Let $\mu(k)$ be the minimum of
+$\sum_i\val(x_i!)$ over $k$ nonnegative integers summing to 15.
+Minimizing over the last entry recursively gives, for $k=1,3,\ldots,15$,
+the values $11,8,5,4,3,2,1,0$. Each step preserves the row sum,
+and the two-vertex value is $15!$. Thus $2^{34}$ divides $T_{16}$.
+
+At the first step $A$ is a derangement matrix. Reversing the orientation
+of the least-labelled odd cycle pairs terms of opposite signs with the
+same child. The 15 remaining cycle types are the partitions of 14 into
+even parts. Combining their second-step maps gives 131,617 nonzero
+weights at order 12. After clearing a common denominator $2^8$, the
+sum is evaluated modulo $2^{24}$. Valuation bounds discard 88,105
+terms and the stored residues supply the remaining 43,512. Division by
+$2^8$ gives
+\[
+ T_{16}/2^{34}\equiv 32768\pmod{2^{16}},\qquad
+ T_{16}\equiv 2^{49}\pmod{2^{50}}.
+\]
+Since $\val(15!)=11$, the odd part of $15!$ leaves the leading bit
+unchanged, giving $S_{16}\equiv2^{38}\pmod{2^{39}}$.
+The Python checker reconstructs the branch weights, normalization and
+sum from the transition maps and cached values. It does not independently
+recompute all 4,590,728 states. The general conjecture remains open.
 
 \small
 \noindent\textbf{Research materials.}
-\href{https://github.com/thriller1982/square-valuation-conjecture/releases/tag/v1.0.0}{Code and data, version 1.0.0}.
+\href{https://github.com/thriller1982/square-valuation-conjecture/releases/tag/v1.1.0}{Code and data, version 1.1.0}.
 AI assistance was used for exploration, programming, checking and drafting.
 
 \begin{thebibliography}{9}
